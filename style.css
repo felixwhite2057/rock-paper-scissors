@@ -23,15 +23,39 @@ h1 {
     justify-content: center;
 }
 
-#game {
+#main {
     width: 100%;
     height: 100%;
+    flex: 4;
+    display: flex;
+}
+
+#game {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     gap: 10px;
-    flex: 4;
+    flex: 2;
+}
+
+#side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+}
+
+h2 {
+    font-size: 50px;
+    text-align: center;
+}
+
+#playerScore, #computerScore {
+    font-weight: bolder;
+    font-size: 300px;
 }
 
 #computerChoice, #userChoice {
