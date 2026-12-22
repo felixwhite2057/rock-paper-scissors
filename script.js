@@ -7,7 +7,7 @@ let playerChoice;
 let computerScore = 0;
 let playerScore = 0;
 
-// Store the buttons in variables
+// Store the button elements in variables
 const rockButton = document.querySelector("#rockBtn");
 const paperButton = document.querySelector("#paperBtn");
 const scissorsButton = document.querySelector("#scissorsBtn");
@@ -17,11 +17,14 @@ const rockOutput = document.querySelector("#rockOutput");
 const paperOutput = document.querySelector("#paperOutput");
 const scissorsOutput = document.querySelector("#scissorsOutput");
 
+const playerInput = document.querySelector("#userChoice");
+const computerOutput = document.querySelector("#computerChoice");
+
 // Store the result element in a variable
 const resultOutput = document.querySelector("#result");
 
 function getComputerChoice(choiceIndex) {
-    switch(computerChoiceIndex) {
+    switch(choiceIndex) {
         case 0:
             return "rock";
         case 1:
@@ -47,29 +50,85 @@ function playRound(playerChoiceIndex) {
     playerChoice = getPlayerChoice(playerChoiceIndex);
 
     if (playerChoice === computerChoice) {
-        alert(`The computer chose ${computerChoice}. You chose ${playerChoice}.`);
-        alert("It's a tie!");
+        displayOutput();
+        resultOutput.textContent = "It's a tie!";
     } else if (
         (playerChoice === "rock" && computerChoice === "scissors") ||
         (playerChoice === "paper" && computerChoice === "rock") ||
         (playerChoice === "scissors" && computerChoice === "paper")
     ) {
-        alert(`The computer chose ${computerChoice}. You chose ${playerChoice}.`);
-        alert("You win!");
+        displayOutput();
+        resultOutput.textContent = "You win!";
         playerScore++;
     } else {
-        alert(`The computer chose ${computerChoice}. You chose ${playerChoice}.`);
-        alert("Computer wins!");
+        displayOutput();
+        resultOutput.textContent = "Computer wins!";
         computerScore++;
     }
 }
 
-while (playerScore < 5 && computerScore < 5) {
-    playRound();
+function resetColors(rock, paper, scissors) {
+    rock.style.backgroundColor = "white";
+    rock.style.color = "black";
+    paper.style.backgroundColor = "white";
+    paper.style.color = "black";
+    scissors.style.backgroundColor = "white";
+    scissors.style.color = "black";
 }
 
-if (playerScore === 5) {
-    alert("Congratulations! You won the game!");
-} else {
-    alert("Computer won the game! Better luck next time.");
+function displayOutput() {
+    computerOutputDisplay();
+    playerOutputDisplay();
 }
+
+function computerOutputDisplay() {
+    resetColors(rockOutput, paperOutput, scissorsOutput);
+
+    switch(computerChoice) {
+        case "rock":
+            rockOutput.style.backgroundColor = "black";
+            rockOutput.style.color = "white";
+            break;
+        case "paper":
+            paperOutput.style.backgroundColor = "black";
+            paperOutput.style.color = "white";
+            break;
+        case "scissors":
+            scissorsOutput.style.backgroundColor = "black";
+            scissorsOutput.style.color = "white";
+            break;
+    }
+}
+
+function playerOutputDisplay() {
+    resetColors(rockButton, paperButton, scissorsButton);
+
+    switch(playerChoice) {
+        case "rock":
+            rockButton.style.backgroundColor = "black";
+            rockButton.style.color = "white";
+            break;
+        case "paper":
+            paperButton.style.backgroundColor = "black";
+            paperButton.style.color = "white";
+            break;
+        case "scissors":
+            scissorsButton.style.backgroundColor = "black";
+            scissorsButton.style.color = "white";
+            break;
+    }
+}
+
+playerInput.addEventListener("click", (event) => {
+    switch(event.target.id) {
+        case "rockBtn":
+            playRound(0);
+            break;
+        case "paperBtn":
+            playRound(1);
+            break;
+        case "scissorsBtn":
+            playRound(2);
+            break;
+    }
+});
