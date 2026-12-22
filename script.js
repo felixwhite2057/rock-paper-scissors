@@ -7,6 +7,9 @@ let playerChoice;
 let computerScore = 0;
 let playerScore = 0;
 
+const computerScoreOutput = document.querySelector("#computerScore");
+const playerScoreOutput = document.querySelector("#playerScore");
+
 // Store the button elements in variables
 const rockButton = document.querySelector("#rockBtn");
 const paperButton = document.querySelector("#paperBtn");
@@ -65,6 +68,9 @@ function playRound(playerChoiceIndex) {
         resultOutput.textContent = "Computer wins!";
         computerScore++;
     }
+
+    computerScoreOutput.textContent = computerScore;
+    playerScoreOutput.textContent = playerScore;
 }
 
 function resetColors(rock, paper, scissors) {
